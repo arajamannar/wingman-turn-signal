@@ -67,7 +67,10 @@ def lib_symbol(lib, name):
     key = (lib, name)
     if key in _lib_cache:
         return _lib_cache[key]
-    path = os.path.join(SYM_DIR, lib + ".kicad_sym")
+    if lib == "wingman":
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib", "wingman.kicad_sym")
+    else:
+        path = os.path.join(SYM_DIR, lib + ".kicad_sym")
     text = open(path, encoding="utf-8").read()
     m = re.search(r'\n\t\(symbol ' + re.escape(q(name)) + r'\s', text)
     if not m:
@@ -122,7 +125,7 @@ class Schematic:
         for k, v in (fields or {}).items():
             props.append((k, v, at, True))
         s = ['\t(symbol (lib_id %s) (at %s %s 0) (unit 1) (exclude_from_sim no) (in_bom %s) (on_board %s) (dnp no) (uuid %s)'
-             % (q(lib_id), f(at[0]), f(at[1]), "no" if is_pwr else "yes", "no" if is_pwr else "yes", q(u))]
+             % (q(lib_id), f(at[0]), f(at[1]), "no" if (is_pwr or ref.startswith("H")) else "yes", "no" if is_pwr else "yes", q(u))]
         for name, val, pos, hide in props:
             s.append('\t\t(property %s %s (at %s %s 0) (effects (font (size 1.27 1.27))%s))'
                      % (q(name), q(val), f(pos[0]), f(pos[1]), " (hide yes)" if hide else ""))
@@ -149,6 +152,10 @@ class Schematic:
     def label(self, name, at, angle=0):
         self.items.append('\t(label %s (at %s %s %d) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid %s))'
                           % (q(name), f(at[0]), f(at[1]), angle, q(uid(self.project + "/l/%s/%s" % (name, at)))))
+
+    def no_connect(self, at):
+        self.items.append('\t(no_connect (at %s %s) (uuid %s))'
+                          % (f(at[0]), f(at[1]), q(uid(self.project + "/nc/%s" % (at,)))))
 
     def text(self, txt, at, size=1.27):
         self.items.append('\t(text %s (exclude_from_sim no) (at %s %s 0) (effects (font (size %s %s)) (justify left bottom)) (uuid %s))'
@@ -217,3 +224,52 @@ def write_fp_lib_table(proj_dir, rel_lib="../lib/wingman.pretty"):
     with open(os.path.join(proj_dir, "fp-lib-table"), "w", newline="\n") as fh:
         fh.write('(fp_lib_table\n\t(version 7)\n\t(lib (name "wingman")(type "KiCad")(uri "${KIPRJMOD}/%s")(options "")'
                  '(descr "Wingman project footprints"))\n)\n' % rel_lib)
+
+
+def write_nosilk_variant(lib_dir, src_lib, src_name, new_name):
+    """Copy a stock footprint into the project library without its front silkscreen lines."""
+    text = open(os.path.join(FP_DIR, src_lib + ".pretty", src_name + ".kicad_mod"), encoding="utf-8").read()
+    out, i = [], 0
+    while True:
+        j = text.find("(fp_", i)
+        if j < 0:
+            out.append(text[i:])
+            break
+        blk = _block(text, j)
+        out.append(text[i:j])
+        if '(layer "F.SilkS")' not in blk:
+            out.append(blk)
+        i = j + len(blk)
+    text = "".join(out).replace('(footprint "%s"' % src_name, '(footprint "%s"' % new_name, 1)
+    text = text.replace('(descr "', '(descr "No front silkscreen. ', 1)
+    with open(os.path.join(lib_dir, new_name + ".kicad_mod"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
+
+
+def write_xiao_fp(lib_dir, name="Seeed_XIAO_THT_2x7_P2.54mm"):
+    """Seeed XIAO on two 1x7 2.54 mm rows, 15.24 mm apart, USB toward -x.
+    Pin 1 (D0) bottom-left ... pin 7 (D6) bottom-right; pin 8 (D7) top-right ... pin 14 (5V) top-left."""
+    L = ['(footprint %s' % q(name), '\t(version 20241229)', '\t(generator "wingman_gen")', '\t(layer "F.Cu")',
+         '\t(descr "Seeed Studio XIAO module on 2 x 7 pin sockets (2.54 mm pitch, 15.24 mm row spacing). Verify against the module before ordering.")',
+         '\t(attr through_hole)',
+         '\t(property "Reference" "REF**" (at 0 -10.2 0) (layer "F.SilkS") (hide yes) (uuid %s) (effects (font (size 1 1) (thickness 0.15))))' % q(uid(name + "/ref")),
+         '\t(property "Value" %s (at 0 0 0) (layer "F.Fab") (uuid %s) (effects (font (size 1 1) (thickness 0.15))))' % (q(name), q(uid(name + "/val")))]
+    for i in range(7):
+        x = -7.62 + 2.54 * i
+        for num, y in ((i + 1, 7.62), (14 - i, -7.62)):
+            shape = "rect" if num == 1 else "circle"
+            L.append('\t(pad "%d" thru_hole %s (at %s %s) (size 1.7 1.7) (drill 1.0) (layers "*.Cu" "*.Mask") (uuid %s))'
+                     % (num, shape, f(x), f(y), q(uid(name + "/p%d" % num))))
+    L.append('\t(fp_rect (start -10.5 -8.9) (end 10.5 8.9) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid %s))' % q(uid(name + "/fab")))
+    L.append('\t(fp_rect (start -12.0 -9.15) (end 10.75 9.15) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid %s))' % q(uid(name + "/crt")))
+    L.append('\t(fp_rect (start -10.4 -8.7) (end 10.4 8.7) (stroke (width 0.12) (type solid)) (fill no) (layer "F.SilkS") (uuid %s))' % q(uid(name + "/silk")))
+    L.append('\t(fp_text user "USB" (at -9.2 0 90) (layer "F.SilkS") (uuid %s) (effects (font (size 0.8 0.8) (thickness 0.12))))' % q(uid(name + "/usb")))
+    L.append(')')
+    with open(os.path.join(lib_dir, name + ".kicad_mod"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("\n".join(L) + "\n")
+
+
+def write_sym_lib_table(proj_dir, rel_lib="../lib/wingman.kicad_sym"):
+    with open(os.path.join(proj_dir, "sym-lib-table"), "w", newline="\n") as fh:
+        fh.write('(sym_lib_table\n\t(version 7)\n\t(lib (name "wingman")(type "KiCad")(uri "${KIPRJMOD}/%s")(options "")'
+                 '(descr "Wingman project symbols"))\n)\n' % rel_lib)

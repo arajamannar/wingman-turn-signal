@@ -25,7 +25,8 @@ module led_boards() {
             translate([ x, chev_y]) offset(r = 1.0) chevron(dir = -1);
         }
         translate([0, chev_y]) square([30, 11], center = true);
-        translate([0, -13]) square([80, 5], center = true);
+        translate([0, -13]) square([80, 6], center = true);          // centre board: tail strip
+        translate([0, -5.75]) square([16, 9.5], center = true);      // centre board: bridge to the brake bar
     }
 }
 
@@ -53,12 +54,14 @@ module lens(s) intersection() {
 // --- power
 module cell()    translate([-56, -10.4, 10]) rotate([0, 90, 0]) cylinder(d = 18.8, h = 67);   // 18650 + nickel tabs
 module charger() translate([11.5, -20.1, 16.5]) cube([17, 28, 5]);                            // TP4056 USB-C + DW01 module, USB-C at the bottom cut-out
-module boost()   translate([30, -19.8, 1]) cube([20.5, 15.5, 5.5]);                           // 5 V step-up (Pololu U3V40F5 class)
+module boost()   translate([28, 2.0, 0.5]) cube([20.5, 15.5, 5.5]);                           // 5 V step-up (Pololu U3V40F5 class), upper right
 
 // --- logic
-module mcu()     translate([-33, 1.6, 1]) cube([21.5, 18, 15]);                              // XIAO ESP32-S3 Sense with camera/microSD board
-module imu()     translate([-6, 1.6, 0.3]) cube([25.6, 17.8, 3.2]);                          // LSM6DSOX breakout on the back plate
-module perf()    translate([-6, 1.6, 6]) cube([24, 17, 6]);                                  // level shifter, divider, JST connectors
+// carrier board (hardware/pcb/carrier): 60 x 18 x 1.6 mm on the back plate, upper half; housing x = board x - 4, y = 10.6 - board y
+module carrier() translate([-34, 1.6, 0.3]) cube([60, 18, 1.6]);
+module xiao()    translate([-33, 1.7, 1.95]) cube([21, 17.8, 15]);                            // XIAO ESP32S3 Sense on 8.5 mm sockets
+module cparts()  translate([-11, 1.7, 1.95]) cube([37, 17.8, 3.0]);                           // SMD parts and wire stubs on the carrier
+module imu()     translate([12, -19.6, 0.3]) cube([25.6, 17.8, 3.2]);                        // LSM6DSOX breakout on the back plate, lower right
 
 module cavity() translate([0, 0, -0.01]) linear_extrude(D - wall + 0.01) offset(delta = -wall) outline();
 
@@ -70,9 +73,10 @@ module item(n) {
     else if (n == "cell") cell();
     else if (n == "charger") charger();
     else if (n == "boost") boost();
-    else if (n == "mcu") mcu();
+    else if (n == "carrier") carrier();
+    else if (n == "xiao") xiao();
+    else if (n == "cparts") cparts();
     else if (n == "imu") imu();
-    else if (n == "perf") perf();
     else if (n == "lensL") lens(-1);
     else if (n == "lensR") lens(1);
     else if (n == "keepout") led_keepout();
@@ -84,9 +88,10 @@ module parts() {
     color("#3d7be0") cell();
     color("#2f9e5a") charger();
     color("#8a4fd1") boost();
-    color("#202020") mcu();
+    color("#1f6f3a") carrier();
+    color("#202020") xiao();
+    color("#5a8f6a") cparts();
     color("#d0402c") imu();
-    color("#c8a46a") perf();
 }
 
 if (part == "check") intersection() { item(a); item(b); }

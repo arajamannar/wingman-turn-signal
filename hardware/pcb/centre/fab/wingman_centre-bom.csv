@@ -1,0 +1,6 @@
+"Refs","Value","Footprint","Qty"
+"C1","10uF 10V X5R","Capacitor_SMD:C_0805_2012Metric","1"
+"C2","100nF 16V X7R","Capacitor_SMD:C_0402_1005Metric","1"
+"D1-D6,D15-D20","WS2812B-2020","LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm","12"
+"D7-D14","WS2812B-2020","wingman:LED_WS2812B-2020_PLCC4_2.0x2.0mm_NoSilk","8"
+"J1,J2","WirePads 5V/D/GND","wingman:WirePads_1x03_P1.70mm_Drill0.5mm","2"

@@ -21,3 +21,9 @@ fp-info-cache
 hardware/pcb/*/*.net
 hardware/pcb/*/*.rpt
 __pycache__/
+
+# generated gerber folders (the zip in fab/ is kept)
+hardware/pcb/*/fab/gerbers/
+
+# firmware build output
+firmware/*/build/

@@ -89,12 +89,12 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;font-size:12px;c
   <header class="hero">
     <span class="eyebrow">Hardware design · rear unit and sensor nodes</span>
     <h1>Wingman <span>electronics</span></h1>
-    <p class="lede">Five small boards make the prototype: a rear unit that decides and lights up, a handlebar node for the grip pads and thumb buttons, and three motion sensors on the rider. Everything talks over Bluetooth Low Energy. The rear-unit parts were checked in OpenSCAD against the approved housing: everything fits with nothing colliding.</p>
+    <p class="lede">Five small boards make the prototype, plus three custom PCBs inside the rear unit (KiCad sources in <code>hardware/pcb</code>): a rear unit that decides and lights up, a handlebar node for the grip pads and thumb buttons, and three motion sensors on the rider. Everything talks over Bluetooth Low Energy. The rear-unit parts were checked in OpenSCAD against the approved housing: everything fits with nothing colliding.</p>
     <dl class="tiles">
       <div><dt>Nodes</dt><dd>5 <small>1 central, 4 sensors</small></dd></div>
-      <div><dt>Ride time</dt><dd>≈ 10 h <small>estimate, 3500 mAh</small></dd></div>
-      <div><dt>Peak draw</dt><dd>≈ 1.6 A <small>at the cell</small></dd></div>
-      <div><dt>Fit checks</dt><dd>61 / 61 <small>passed</small></dd></div>
+      <div><dt>Ride time</dt><dd>≈ 11 h <small>estimate, 3500 mAh</small></dd></div>
+      <div><dt>Peak draw</dt><dd>≈ 1.3 A <small>at the cell</small></dd></div>
+      <div><dt>Fit checks</dt><dd>73 / 73 <small>passed</small></dd></div>
     </dl>
   </header>
 
@@ -132,7 +132,7 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;font-size:12px;c
             <path class="w sig" d="M700,120 L796,70" marker-end="url(#my)"/>
             <path class="w sig" d="M700,160 L796,160" marker-end="url(#my)"/>
             <path class="w sig" d="M700,200 L796,250" marker-end="url(#my)"/>
-            <rect class="b out" x="800" y="40" width="230" height="62" rx="6"/><text class="t" x="812" y="64">Turn chevrons</text><text class="s" x="812" y="84">6 × 7 pixels · 90 per min</text>
+            <rect class="b out" x="800" y="40" width="230" height="62" rx="6"/><text class="t" x="812" y="64">Turn chevrons</text><text class="s" x="812" y="84">6 × 5 pixels · 90 per min</text>
             <rect class="b out" x="800" y="130" width="230" height="62" rx="6"/><text class="t" x="812" y="154">Road arrows</text><text class="s" x="812" y="174">2 × 1 W amber, gobo + lens</text>
             <rect class="b out" x="800" y="220" width="230" height="62" rx="6"/><text class="t" x="812" y="244">Brake bar + tail</text><text class="s" x="812" y="264">8 + 12 pixels, red</text>
           </svg>
@@ -158,7 +158,7 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;font-size:12px;c
             <rect class="b pw" x="10" y="230" width="190" height="74" rx="6"/><text class="t" x="22" y="252">5 V step-up</text><text class="s" x="22" y="272">Pololu U3V40F5 class</text><text class="s" x="22" y="290">≥ 1.5 A · EN pin</text>
             <path class="w p" d="M105,304 L105,330"/>
             <rect class="flag" x="80" y="330" width="50" height="18" rx="3"/><text class="flagt" x="92" y="343">+5V</text>
-            <text class="s" x="140" y="343">1000 µF at the pixels</text>
+            <text class="s" x="140" y="343">2 × 47 µF on the carrier</text>
             <rect class="b" x="220" y="200" width="120" height="44" rx="6"/><text class="t" x="232" y="219">Divider</text><text class="s" x="232" y="236">100 k / 100 k</text>
             <rect class="flag" x="248" y="176" width="52" height="18" rx="3"/><text class="flagt" x="256" y="189">VBAT</text>
             <path class="w" d="M340,222 L398,222" marker-end="url(#m2)"/>
@@ -188,7 +188,7 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;font-size:12px;c
             <rect class="b" x="680" y="310" width="160" height="76" rx="6"/><text class="t" x="692" y="332">LSM6DSOX</text><text class="s" x="692" y="352">on the back plate</text><text class="s" x="692" y="370">104 Hz, ±4 g, ±500 dps</text>
             <!-- loads -->
             <path class="w" d="M840,120 L878,120" marker-end="url(#m2)"/><text class="wl" x="842" y="112">330 Ω</text>
-            <rect class="b out" x="880" y="40" width="150" height="112" rx="6"/><text class="t" x="892" y="62">62 pixels</text><text class="s" x="892" y="82">WS2812B-2020 · +5V</text><text class="s" x="892" y="100">L chevrons 21</text><text class="s" x="892" y="116">→ brake 8</text><text class="s" x="892" y="132">→ R chevrons 21 → tail 12</text>
+            <rect class="b out" x="880" y="40" width="150" height="112" rx="6"/><text class="t" x="892" y="62">50 pixels</text><text class="s" x="892" y="82">WS2812B-2020 · +5V</text><text class="s" x="892" y="100">L chevrons 15 → tail L 6</text><text class="s" x="892" y="116">→ brake 8 → tail R 6</text><text class="s" x="892" y="132">→ R chevrons 15</text>
             <path class="w" d="M878,190 L842,190" marker-end="url(#m2)"/><text class="wl" x="846" y="182">LED −</text>
             <rect class="b out" x="880" y="166" width="150" height="50" rx="6"/><text class="t" x="892" y="188">Projector L</text><text class="s" x="892" y="206">amber 1 W · + to VBAT</text>
             <path class="w" d="M878,260 L842,260" marker-end="url(#m2)"/><text class="wl" x="846" y="252">LED −</text>
@@ -222,14 +222,14 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;font-size:12px;c
           <figure><img src="img/fit_angle.png" alt="Angled view of the same layout showing the projector tube aimed down and out through its bore" width="1400" height="820"><figcaption>Angled view: projector tubes follow the 25° out, 35° down bores.</figcaption></figure>
         </div>
         <div class="legend">
-          <span><i style="background:#ffb020"></i>LED carrier boards</span><span><i style="background:#e0e0e0"></i>projectors</span><span><i style="background:#3d7be0"></i>18650 cell</span><span><i style="background:#2f9e5a"></i>charger</span><span><i style="background:#8a4fd1"></i>5 V step-up</span><span><i style="background:#202020;outline:1px solid #555"></i>XIAO ESP32S3 Sense</span><span><i style="background:#d0402c"></i>IMU</span><span><i style="background:#c8a46a"></i>level shifter + divider board</span>
+          <span><i style="background:#ffb020"></i>chevron and centre LED boards</span><span><i style="background:#e0e0e0"></i>projectors</span><span><i style="background:#3d7be0"></i>18650 cell</span><span><i style="background:#2f9e5a"></i>charger</span><span><i style="background:#8a4fd1"></i>5 V step-up (upper right)</span><span><i style="background:#1f6f3a"></i>carrier board</span><span><i style="background:#202020;outline:1px solid #555"></i>XIAO ESP32S3 Sense</span><span><i style="background:#5a8f6a"></i>carrier parts</span><span><i style="background:#d0402c"></i>IMU breakout (lower right)</span>
         </div>
         <div class="checks">
-          <span><b>9 / 9</b> parts sit fully inside the cavity</span>
-          <span><b>45 / 45</b> part pairs, including the housing walls and bosses, do not intersect</span>
-          <span><b>7 / 7</b> lenses and parts stay out of the light path behind the windows</span>
+          <span><b>10 / 10</b> parts sit fully inside the cavity</span>
+          <span><b>55 / 55</b> part pairs, including the housing walls and bosses, do not intersect</span>
+          <span><b>8 / 8</b> lenses and parts stay out of the light path behind the windows</span>
         </div>
-        <p class="callout">One change came out of the check. A full round projector tube would cross the light path under the outer chevrons. The fix is in the projector holder, not the housing: its top edge is flattened for its first few millimetres. The 10 mm lens itself stays whole. Run <code>bash hardware/check_fit.sh</code> to repeat all 61 checks after any change.</p>
+        <p class="callout">One change came out of the check. A full round projector tube would cross the light path under the outer chevrons. The fix is in the projector holder, not the housing: its top edge is flattened for its first few millimetres. The 10 mm lens itself stays whole. Run <code>bash hardware/check_fit.sh</code> to repeat all 73 checks after any change.</p>
       </div>
     </section>
 
@@ -241,17 +241,17 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;font-size:12px;c
             <thead><tr><th>Load</th><th>Assumption</th><th class="num">Average at the cell</th></tr></thead>
             <tbody>
               <tr><td>ESP32-S3</td><td>BLE central to 4 nodes, model every 100 ms</td><td class="num">70 mA</td></tr>
-              <tr><td>Pixel idle current</td><td>62 × 0.8 mA at 5 V</td><td class="num">75 mA</td></tr>
+              <tr><td>Pixel idle current</td><td>50 × 0.8 mA at 5 V</td><td class="num">60 mA</td></tr>
               <tr><td>Tail strip</td><td>12 pixels at 25 % red, always on</td><td class="num">90 mA</td></tr>
-              <tr><td>Turn chevrons</td><td>525 mA at 5 V while lit, lit 56 % of each blink, signalling 10 % of the ride</td><td class="num">44 mA</td></tr>
+              <tr><td>Turn chevrons</td><td>15 pixels, 375 mA at 5 V while lit, lit 56 % of each blink, signalling 10 % of the ride</td><td class="num">32 mA</td></tr>
               <tr><td>Brake bar</td><td>144 mA at 5 V, braking 5 % of the ride</td><td class="num">11 mA</td></tr>
               <tr><td>Road projectors</td><td>350 mA, lit 56 % of each blink, signalling 10 % of the ride</td><td class="num">20 mA</td></tr>
               <tr><td>IMU, divider, level shifter</td><td></td><td class="num">2 mA</td></tr>
-              <tr class="total"><td>Total</td><td>3500 mAh × 90 % usable ÷ 312 mA</td><td class="num">312 mA ≈ 10 h</td></tr>
+              <tr class="total"><td>Total</td><td>3500 mAh × 90 % usable ÷ 285 mA</td><td class="num">285 mA ≈ 11 h</td></tr>
             </tbody>
           </table>
         </div>
-        <p>5 V loads are converted at 90 % step-up efficiency from a 3.7 V cell. Peak draw is about 1.6 A: one full side of chevrons, the brake bar, a projector and the radio together. That is well inside the 35E cell's rating. Asleep, the step-up is off and the ESP32 waits for the IMU's motion interrupt, drawing well under 1 mA. The biggest saving available is the pixels' idle current: a production board with dedicated amber LEDs on switched drivers would add roughly 50 % more ride time.</p>
+        <p>5 V loads are converted at 90 % step-up efficiency from a 3.7 V cell. Peak draw is about 1.3 A: one full side of chevrons, the brake bar, a projector and the radio together. That is well inside the 35E cell's rating. Asleep, the step-up is off and the ESP32 waits for the IMU's motion interrupt, drawing well under 1 mA. The biggest saving available is the pixels' idle current: a production board with dedicated amber LEDs on switched drivers would add roughly 50 % more ride time.</p>
         <div class="scroll">
           <table>
             <thead><tr><th>Sensor node</th><th>Average draw</th><th class="num">Battery</th><th class="num">Ride time</th></tr></thead>
@@ -295,7 +295,7 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;font-size:12px;c
             <tbody>
               <tr><td>role</td><td>read</td><td><span class="pin">u8</span> left wrist, right wrist, helmet, handlebar</td><td class="num">once</td></tr>
               <tr><td>imu_batch</td><td>node → rear</td><td><span class="pin">seq u16 · t_ms u32 · 5 × (ax ay az gx gy gz) i16</span> = 66 B</td><td class="num">10 Hz</td></tr>
-              <tr><td>bar_state</td><td>handlebar → rear</td><td><span class="pin">seq u16 · t_ms u32 · gripL u16 · gripR u16 · buttons u8 · battery u8</span> = 14 B</td><td class="num">on change + 20 Hz</td></tr>
+              <tr><td>bar_state</td><td>handlebar → rear</td><td><span class="pin">seq u16 · t_ms u32 · gripL u16 · gripR u16 · buttons u8 · battery u8</span> = 12 B</td><td class="num">on change + 20 Hz</td></tr>
               <tr><td>haptic</td><td>rear → handlebar</td><td><span class="pin">pattern u8</span> (blink tick, confirm, sensor lost)</td><td class="num">per blink</td></tr>
               <tr><td>config</td><td>rear → node</td><td>sample rate, ranges, calibration offsets</td><td class="num">at connect</td></tr>
             </tbody>
@@ -311,7 +311,7 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;font-size:12px;c
     </section>
 
     <section class="sec">
-      <div class="sec-h"><h2>Rear-unit firmware</h2><p>ESP-IDF 5, NimBLE, TensorFlow Lite Micro with ESP-NN.</p></div>
+      <div class="sec-h"><h2>Rear-unit firmware</h2><p>Arduino on the ESP32 core 4.0 with NimBLE-Arduino 2.5. Source in <code>firmware/rear_unit</code>.</p></div>
       <div class="sec-b">
         <div class="scroll">
           <table>
@@ -327,7 +327,7 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;font-size:12px;c
             </tbody>
           </table>
         </div>
-        <p>Sensor nodes run Arduino on the Seeed nRF52 core with the Bluefruit BLE library. Each one is a few hundred lines: read the IMU or the grip sensor, batch, notify, and sleep when the rear unit goes away.</p>
+        <p>The intent model in v1 is a hand-tuned stand-in with the same inputs and outputs as the planned network; the trained int8 model plugs in behind <code>IntentModel::predict</code> with <code>WM_USE_TFLITE=1</code>. Sensor nodes run Arduino on the Seeed nRF52 core with the Bluefruit BLE library, one sketch built per role (<code>firmware/node</code>). Both firmwares compile cleanly; neither has run on hardware yet.</p>
       </div>
     </section>
 
@@ -344,9 +344,9 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;font-size:12px;c
               <tr><td class="num">1</td><td>Li-ion cell</td><td>18650 3500 mAh (Samsung INR18650-35E), nickel tabs, 3 A fuse</td></tr>
               <tr><td class="num">1</td><td>Charger + protection</td><td>TP4056 USB-C module with DW01A, 1 A</td></tr>
               <tr><td class="num">1</td><td>5 V step-up</td><td>Pololu U3V40F5 class, EN pin, ≥ 1.5 A</td></tr>
-              <tr><td class="num">62</td><td>Addressable LEDs</td><td>WS2812B-2020 or SK6812-2020</td></tr>
-              <tr><td class="num">8</td><td>LED carrier PCBs</td><td>1.0 mm FR4: 6 chevron-shaped, brake bar, tail strip</td></tr>
-              <tr><td class="num">1</td><td>Level shifter</td><td>74AHCT1G125, 1000 µF bulk cap, 330 Ω data resistor</td></tr>
+              <tr><td class="num">50</td><td>Addressable LEDs</td><td>WS2812B-2020: 6 chevrons × 5, brake bar 8, tail strip 12</td></tr>
+              <tr><td class="num">7</td><td>LED PCBs</td><td>2-layer 1.0 mm: 6 chevron boards, 1 centre board (brake bar + tail strip)</td></tr><tr><td class="num">1</td><td>Carrier PCB</td><td>2-layer 1.6 mm, 60 × 18 mm: XIAO sockets, level shifter, projector drivers, battery divider, wire pads</td></tr>
+              <tr><td class="num">1</td><td>Level shifter</td><td>74AHCT1G125 + 330 Ω data resistor, on the carrier</td></tr>
               <tr><td class="num">2</td><td>Amber power LED</td><td>590 nm 3535 on 10 mm MCPCB (Cree XP-E2 amber)</td></tr>
               <tr><td class="num">2</td><td>LED regulator</td><td>AMC7135, 350 mA</td></tr>
               <tr><td class="num">2</td><td>Lens + gobo</td><td>10 mm aspheric lens, f 10–12 mm; 0.1 mm etched stainless double-chevron gobo</td></tr>
@@ -377,7 +377,7 @@ footer{border-top:1px solid var(--line);padding-block:18px 28px;font-size:12px;c
             <tbody>
               <tr><td>1 · Current draw</td><td>USB power meter on the cell lead, scripted light patterns</td><td>Within 20 % of the power budget in every mode; sleep under 1 mA</td></tr>
               <tr><td>2 · Charging</td><td>Empty to full through the housing port</td><td>Under 4.5 h; cell under 45 °C</td></tr>
-              <tr><td>3 · Pixels</td><td>Sweep all 62 in chain order</td><td>No dead or mis-ordered pixel; sequential sweep at 90 per minute</td></tr>
+              <tr><td>3 · Pixels</td><td>Sweep all 50 in chain order</td><td>No dead or mis-ordered pixel; sequential sweep at 90 per minute</td></tr>
               <tr><td>4 · Projector heat</td><td>Projector on continuously for 10 min, thermocouple on the bracket</td><td>Bracket under 70 °C in a closed housing</td></tr>
               <tr><td>5 · Projected arrow</td><td>Unit on the bike, measure the arrow at night</td><td>Sharp edges, about 0.8 m long, 1–1.5 m behind the rear wheel</td></tr>
               <tr><td>6 · Lean and braking</td><td>Tilt jig with inclinometer; push-and-brake runs</td><td>Lean within 2°; brake light within 100 ms of 2 m/s² deceleration</td></tr>

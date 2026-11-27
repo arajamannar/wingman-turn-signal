@@ -19,7 +19,7 @@ rear unit,1,Fuse,"3 A polyfuse or blade fuse on cell +",cell protection backup
 rear unit,1,Hardware,"2 x M3x10 self-tapping, O-ring strap, JST-PH/SH connectors, silicone wire",
 handlebar node,1,Microcontroller,Seeed Studio XIAO nRF52840,BLE peripheral
 handlebar node,1,Capacitive sensor,"NXP MPR121 breakout (Adafruit 1982), ADDR to 3V3 = 0x5B",grip pads left and right
-handlebar node,1,Haptic driver,TI DRV2605L breakout (Adafruit 2305) at 0x5A,blink tick and confirmations
+handlebar node,1,Haptic driver,"TI DRV2605L breakout (Adafruit 2305, 25.8 x 17.8 mm) at 0x5A",blink tick and confirmations
 handlebar node,1,Vibration motor,10 mm ERM coin motor,
 handlebar node,2,Thumb buttons,6 mm IP67 tactile switches,"left, right; press again cancels, hold both = pairing"
 handlebar node,1,LiPo,"300 mAh, 502030",
@@ -27,3 +27,8 @@ handlebar node,1,Grip electrodes,"copper foil tape 30 x 80 mm x2, Kapton tape, t
 wearables,3,Microcontroller with IMU,Seeed Studio XIAO nRF52840 Sense (onboard LSM6DS3TR-C),"left wrist, right wrist, helmet"
 wearables,3,LiPo,"150 mAh, about 30 x 17 x 4 mm",
 wearables,3,Printed cases,"2 wrist pods for 20 mm straps, 1 helmet strap clip",
+wearables,4,Screws,"M2 x 6 countersunk (wrist pod and helmet clip lids, 2 each)",
+handlebar node,4,Screws,M2 x 6 (lid corner bosses),
+handlebar node,2,Clamp screws + inserts,"M3 x 12 stainless + M3 brass heat-set inserts",bar clamp
+handlebar node,1,Rubber strip,"0.5 mm rubber, 25 x 70 mm",clamp grip on the bar
+wearables,2,Watch straps,20 mm (slot or spring-bar version of the wrist pod),
