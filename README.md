@@ -62,6 +62,29 @@ bash hardware/pcb/scripts/build_all.sh   # all PCBs: ERC, DRC + parity, renders,
 
 Rules for amber indicators and projected light on bicycles differ by country. The arm signal stays the legal signal in most places, which is why Wingman repeats it instead of replacing it. Addressable "amber" LEDs mix red and green and may not meet indicator colour requirements. Check local regulations before riding on public roads.
 
+## Open work
+
+**Before ordering and building v1**
+- [#2](https://github.com/arajamannar/wingman-turn-signal/issues/2) Verify AMC7135 pinout and XIAO socket stack before ordering PCBs
+- [#4](https://github.com/arajamannar/wingman-turn-signal/issues/4) Verify enclosure component sizes and first-print fit
+
+**Bring-up on real hardware**
+- [#3](https://github.com/arajamannar/wingman-turn-signal/issues/3) Run the nine bench tests
+- [#5](https://github.com/arajamannar/wingman-turn-signal/issues/5) Verify IMU axis mapping
+- [#6](https://github.com/arajamannar/wingman-turn-signal/issues/6) Measure currents, calibrate battery readings
+- [#7](https://github.com/arajamannar/wingman-turn-signal/issues/7) Confirm BLE PHY/MTU/intervals, loss and latency
+- [#10](https://github.com/arajamannar/wingman-turn-signal/issues/10) Tune grip pads and haptics
+- [#11](https://github.com/arajamannar/wingman-turn-signal/issues/11) Tune rear-unit thresholds on a real bike
+
+**Firmware features**
+- [#8](https://github.com/arajamannar/wingman-turn-signal/issues/8) BLE bonding and encryption
+- [#9](https://github.com/arajamannar/wingman-turn-signal/issues/9) Over-the-air updates
+- [#12](https://github.com/arajamannar/wingman-turn-signal/issues/12) Collect labelled rides and train the int8 intent model
+
+**Later revisions**
+- [#13](https://github.com/arajamannar/wingman-turn-signal/issues/13) Rev B board candidates
+- [#1](https://github.com/arajamannar/wingman-turn-signal/issues/1) v2: weatherproofing and break-proofing
+
 ## Contributing
 
 Issues and pull requests are welcome, especially bench measurements, test results from real bikes, and labelled ride logs for training the model.
