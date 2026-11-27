@@ -80,6 +80,7 @@ Rules for amber indicators and projected light on bicycles differ by country. Th
 - [#8](https://github.com/arajamannar/wingman-turn-signal/issues/8) BLE bonding and encryption
 - [#9](https://github.com/arajamannar/wingman-turn-signal/issues/9) Over-the-air updates
 - [#12](https://github.com/arajamannar/wingman-turn-signal/issues/12) Collect labelled rides and train the int8 intent model
+- [#14](https://github.com/arajamannar/wingman-turn-signal/issues/14) Build the offline training pipeline for the intent model
 
 **Later revisions**
 - [#13](https://github.com/arajamannar/wingman-turn-signal/issues/13) Rev B board candidates
