@@ -1,0 +1,29 @@
+node,qty,part,example / spec,job
+rear unit,1,Microcontroller,Seeed Studio XIAO ESP32S3 Sense (with microSD board and U.FL antenna),"BLE central for all nodes, runs the intent model, light patterns, microSD logging"
+rear unit,1,6-axis IMU,"ST LSM6DSOX breakout, STEMMA QT (Adafruit 4438)","lean, yaw rate, braking, motion wake-up"
+rear unit,1,Li-ion cell,"18650, 3500 mAh, e.g. Samsung INR18650-35E, nickel tabs","about 10 h of riding (see power budget)"
+rear unit,1,Charger + protection,"TP4056 USB-C module with DW01A/FS8205, 1 A",charges through the housing USB-C cut-out
+rear unit,1,5 V step-up,"Pololu U3V40F5 class, EN pin, >=1.5 A at 3.0 V in",LED pixel rail; switched off in sleep
+rear unit,62,Addressable LEDs,"WS2812B-2020 or SK6812-2020","6 chevrons x 7, brake bar 8, tail strip 12"
+rear unit,8,LED carrier PCBs,"1.0 mm FR4: 6 chevron-shaped, 1 brake bar, 1 tail strip",sit 0.15 mm behind the front wall
+rear unit,1,Level shifter,74AHCT1G125 (SOT-23-5) on 5 V,3.3 V data to 5 V pixels
+rear unit,1,Bulk capacitor,"1000 uF 6.3 V low-ESR, plus 330 ohm in series with pixel data",pixel rail stability
+rear unit,2,Amber power LED,"590 nm, 3535 package on 10 mm MCPCB (e.g. Cree XP-E2 amber)",road arrow projectors
+rear unit,2,Constant-current regulator,AMC7135 (350 mA),"projector drive, PWM from GPIO into VDD"
+rear unit,2,Projection lens,"10 mm aspheric glass, f 10-12 mm",focuses the gobo on the road
+rear unit,2,Gobo,"0.1 mm stainless shim, photo-etched or laser-cut double chevron, 6 mm",the arrow shape
+rear unit,2,Heat spreader,"aluminium bracket 15 x 10 x 1.5 mm, thermal adhesive",keeps the 1 W LED cool in the sealed shell
+rear unit,1,Window diffuser,1 mm opal acrylic or clear PETG inserts,behind chevron and bar windows
+rear unit,3,Resistors,"2 x 100 kohm (battery divider), 1 x 100 kohm (boost EN pull-down)",
+rear unit,1,Fuse,"3 A polyfuse or blade fuse on cell +",cell protection backup
+rear unit,1,Hardware,"2 x M3x10 self-tapping, O-ring strap, JST-PH/SH connectors, silicone wire",
+handlebar node,1,Microcontroller,Seeed Studio XIAO nRF52840,BLE peripheral
+handlebar node,1,Capacitive sensor,"NXP MPR121 breakout (Adafruit 1982), ADDR to 3V3 = 0x5B",grip pads left and right
+handlebar node,1,Haptic driver,TI DRV2605L breakout (Adafruit 2305) at 0x5A,blink tick and confirmations
+handlebar node,1,Vibration motor,10 mm ERM coin motor,
+handlebar node,2,Thumb buttons,6 mm IP67 tactile switches,"left, right; press again cancels, hold both = pairing"
+handlebar node,1,LiPo,"300 mAh, 502030",
+handlebar node,1,Grip electrodes,"copper foil tape 30 x 80 mm x2, Kapton tape, thin shielded cable",under bar tape or grips
+wearables,3,Microcontroller with IMU,Seeed Studio XIAO nRF52840 Sense (onboard LSM6DS3TR-C),"left wrist, right wrist, helmet"
+wearables,3,LiPo,"150 mAh, about 30 x 17 x 4 mm",
+wearables,3,Printed cases,"2 wrist pods for 20 mm straps, 1 helmet strap clip",

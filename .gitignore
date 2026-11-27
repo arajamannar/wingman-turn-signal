@@ -1,0 +1,13 @@
+# editor settings
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# OpenSCAD and scratch output
+*.bak
+*.tmp
+hardware/out/*.csg

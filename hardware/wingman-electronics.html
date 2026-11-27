@@ -1,0 +1,407 @@
+<meta charset="utf-8">
+<title>Wingman Electronics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: an engineering spec sheet in the Wingman family — heading rail on the left, drawings and tables on the right.
+   Deliberately single-theme (dark) to match the concept page. */
+:root{
+  color-scheme: dark;
+  --bg:#0a0e15; --panel:#111722; --panel-2:#171f2c; --line:#243042; --line-2:#33425a;
+  --fg:#e7eaf0; --muted:#8e98ab; --amber:#ffa51f; --red:#ff4848; --ok:#4fd08f; --ai:#8eaeff; --pwr:#c08bff;
+  --f-display:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:15px;line-height:1.55}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+p{margin:0}
+code,.mono{font-family:var(--f-mono);font-size:.9em}
+.hero{padding-block:30px 8px;display:grid;gap:12px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+h1{font-size:clamp(42px,7vw,76px);font-weight:700;line-height:.92;text-transform:uppercase;letter-spacing:.01em}
+h1 span{color:var(--amber)}
+.lede{max-width:68ch;font-size:17px;color:#d3d8e2}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:18px}
+.tiles div{background:var(--panel);padding:12px 14px;display:grid;gap:2px}
+.tiles dt{font-family:var(--f-mono);font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.tiles dd{margin:0;font-family:var(--f-display);font-size:26px;font-weight:600;font-variant-numeric:tabular-nums}
+.tiles dd small{font-family:var(--f-body);font-size:13px;color:var(--muted);font-weight:400}
+.sheet{padding-block:18px 48px}
+.sec{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px 40px;padding-block:30px;border-top:1px solid var(--line)}
+@media (max-width:820px){.sec{grid-template-columns:minmax(0,1fr)}}
+.sec-h{display:grid;gap:8px;align-content:start}
+.sec-h h2{font-size:30px;font-weight:600;line-height:1.05;text-transform:uppercase;letter-spacing:.02em}
+.sec-h p{font-size:13px;color:var(--muted)}
+.sec-b{min-width:0;display:grid;gap:16px}
+.sec-b > p{max-width:72ch}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:640px}
+th{font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 14px 8px 0;border-bottom:1px solid var(--line-2)}
+td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:500}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{border-top:1px solid var(--line-2);font-weight:600}
+tr.group td{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);padding-top:16px;font-weight:500}
+.pin{font-family:var(--f-mono);font-size:12.5px;white-space:nowrap}
+svg text{font-family:var(--f-body)}
+.dg{min-width:900px;display:block}
+.dg .b{fill:var(--panel);stroke:var(--line-2);stroke-width:1}
+.dg .b.mcu{stroke:var(--ai)}
+.dg .b.out{stroke:var(--amber)}
+.dg .b.pw{stroke:var(--pwr)}
+.dg .t{fill:var(--fg);font-size:14px;font-weight:500}
+.dg .s{fill:var(--muted);font-family:var(--f-mono);font-size:11px}
+.dg .h{fill:var(--muted);font-family:var(--f-mono);font-size:11px;letter-spacing:.1em}
+.dg .w{fill:none;stroke:var(--line-2);stroke-width:1.5}
+.dg .w.ble{stroke:var(--ai);stroke-dasharray:5 4}
+.dg .w.p{stroke:var(--pwr)}
+.dg .w.sig{stroke:var(--amber)}
+.dg .ah{fill:var(--line-2)}
+.dg .ahb{fill:var(--ai)}
+.dg .ahy{fill:var(--amber)}
+.dg .wl{fill:var(--muted);font-family:var(--f-mono);font-size:10.5px}
+.dg .wlb{fill:var(--ai);font-family:var(--f-mono);font-size:10.5px}
+.dg .flag{fill:var(--panel-2);stroke:var(--pwr)}
+.dg .flagt{fill:var(--pwr);font-family:var(--f-mono);font-size:10.5px}
+.dg .pl{fill:var(--fg);font-family:var(--f-mono);font-size:11px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+figure{margin:0;display:grid;gap:6px}
+figure img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#f8f8f8;display:block}
+figcaption{font-size:12.5px;color:var(--muted)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.checks{font-family:var(--f-mono);font-size:12.5px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;gap:3px;color:var(--muted)}
+.checks b{color:var(--ok);font-weight:500}
+.callout{border-left:2px solid var(--amber);padding:4px 0 4px 14px;color:#d3d8e2;max-width:72ch}
+.rules{margin:0;padding:0;list-style:none;display:grid;gap:10px;max-width:74ch}
+.rules li{padding-left:18px;position:relative}
+.rules li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:2px;background:var(--amber)}
+.rules li b{font-weight:600}
+footer{border-top:1px solid var(--line);padding-block:18px 28px;font-size:12px;color:var(--muted)}
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <span class="eyebrow">Hardware design · rear unit and sensor nodes</span>
+    <h1>Wingman <span>electronics</span></h1>
+    <p class="lede">Five small boards make the prototype: a rear unit that decides and lights up, a handlebar node for the grip pads and thumb buttons, and three motion sensors on the rider. Everything talks over Bluetooth Low Energy. The rear-unit parts were checked in OpenSCAD against the approved housing: everything fits with nothing colliding.</p>
+    <dl class="tiles">
+      <div><dt>Nodes</dt><dd>5 <small>1 central, 4 sensors</small></dd></div>
+      <div><dt>Ride time</dt><dd>≈ 10 h <small>estimate, 3500 mAh</small></dd></div>
+      <div><dt>Peak draw</dt><dd>≈ 1.6 A <small>at the cell</small></dd></div>
+      <div><dt>Fit checks</dt><dd>61 / 61 <small>passed</small></dd></div>
+    </dl>
+  </header>
+
+  <main class="sheet">
+    <section class="sec">
+      <div class="sec-h"><h2>System map</h2><p>Who senses what, and how it reaches the lights.</p></div>
+      <div class="sec-b">
+        <div class="scroll">
+          <svg class="dg" viewBox="0 0 1040 330" role="img" aria-label="Three rider sensors and the handlebar node connect over BLE to the rear unit, which drives the pixels and road projectors and sends haptic ticks back to the handlebar">
+            <defs>
+              <marker id="m" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L8,4 L0,8 z"/></marker>
+              <marker id="mb" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ahb" d="M0,0 L8,4 L0,8 z"/></marker>
+              <marker id="my" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ahy" d="M0,0 L8,4 L0,8 z"/></marker>
+            </defs>
+            <text class="h" x="10" y="14">ON THE RIDER</text><text class="h" x="410" y="14">UNDER THE SADDLE</text><text class="h" x="800" y="14">WHAT PEOPLE SEE</text>
+            <rect class="b" x="10" y="26" width="250" height="56" rx="6"/><text class="t" x="22" y="48">Left wrist band</text><text class="s" x="22" y="68">XIAO nRF52840 Sense · IMU 52 Hz</text>
+            <rect class="b" x="10" y="92" width="250" height="56" rx="6"/><text class="t" x="22" y="114">Right wrist band</text><text class="s" x="22" y="134">XIAO nRF52840 Sense · IMU 52 Hz</text>
+            <rect class="b" x="10" y="158" width="250" height="56" rx="6"/><text class="t" x="22" y="180">Helmet clip</text><text class="s" x="22" y="200">XIAO nRF52840 Sense · yaw</text>
+            <rect class="b" x="10" y="236" width="250" height="78" rx="6"/><text class="t" x="22" y="258">Handlebar node</text><text class="s" x="22" y="278">XIAO nRF52840 · MPR121 grip pads</text><text class="s" x="22" y="296">2 thumb buttons · DRV2605L haptic</text>
+            <path class="w ble" d="M260,54 C340,54 340,150 408,160" marker-end="url(#mb)"/>
+            <path class="w ble" d="M260,120 C330,120 340,160 408,166"/>
+            <path class="w ble" d="M260,186 L408,172"/>
+            <path class="w ble" d="M260,262 C330,262 340,190 408,180" marker-end="url(#mb)"/>
+            <path class="w ble" d="M410,214 C340,232 330,292 264,296" marker-end="url(#mb)"/>
+            <text class="wlb" x="290" y="104">BLE · 2M PHY</text>
+            <text class="wlb" x="290" y="316">haptic tick</text>
+            <rect class="b mcu" x="410" y="70" width="290" height="190" rx="6"/>
+            <text class="t" x="424" y="96">Rear unit</text>
+            <text class="s" x="424" y="118">XIAO ESP32S3 Sense · BLE central</text>
+            <text class="s" x="424" y="138">LSM6DSOX · lean, yaw, braking</text>
+            <text class="s" x="424" y="158">intent model · safety logic</text>
+            <text class="s" x="424" y="178">microSD log for data rides</text>
+            <text class="s" x="424" y="198">18650 3500 mAh · USB-C charge</text>
+            <text class="s" x="424" y="238">fits the 150 × 45 × 38 mm housing</text>
+            <path class="w sig" d="M700,120 L796,70" marker-end="url(#my)"/>
+            <path class="w sig" d="M700,160 L796,160" marker-end="url(#my)"/>
+            <path class="w sig" d="M700,200 L796,250" marker-end="url(#my)"/>
+            <rect class="b out" x="800" y="40" width="230" height="62" rx="6"/><text class="t" x="812" y="64">Turn chevrons</text><text class="s" x="812" y="84">6 × 7 pixels · 90 per min</text>
+            <rect class="b out" x="800" y="130" width="230" height="62" rx="6"/><text class="t" x="812" y="154">Road arrows</text><text class="s" x="812" y="174">2 × 1 W amber, gobo + lens</text>
+            <rect class="b out" x="800" y="220" width="230" height="62" rx="6"/><text class="t" x="812" y="244">Brake bar + tail</text><text class="s" x="812" y="264">8 + 12 pixels, red</text>
+          </svg>
+        </div>
+        <p>One microcontroller family per role keeps the build simple. The four sensor nodes are Nordic nRF52840 boards because they run for days on small batteries. The rear unit is an ESP32-S3 because it can hold four BLE links at once, has vector instructions for the model, and comes with a microSD slot for logging training rides.</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><h2>Rear unit wiring</h2><p>Net labels stand in for long power runs. Purple is battery and 5 V power.</p></div>
+      <div class="sec-b">
+        <div class="scroll">
+          <svg class="dg" viewBox="0 0 1040 420" role="img" aria-label="Rear unit wiring: cell to charger to VBAT, VBAT to XIAO battery pads, boost converter and projector LEDs; XIAO GPIO to level shifter and pixels, to AMC7135 drivers, and to the IMU">
+            <defs><marker id="m2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L8,4 L0,8 z"/></marker></defs>
+            <text class="h" x="10" y="14">POWER</text><text class="h" x="400" y="14">CONTROLLER</text><text class="h" x="680" y="14">DRIVERS</text><text class="h" x="880" y="14">LOADS</text>
+            <!-- power column -->
+            <rect class="b pw" x="10" y="28" width="190" height="56" rx="6"/><text class="t" x="22" y="50">18650 cell</text><text class="s" x="22" y="70">3500 mAh · 3 A fuse on +</text>
+            <path class="w p" d="M105,84 L105,118"/>
+            <rect class="b pw" x="10" y="118" width="190" height="74" rx="6"/><text class="t" x="22" y="140">Charger + protection</text><text class="s" x="22" y="160">TP4056 USB-C · DW01A</text><text class="s" x="22" y="178">1 A · port in housing floor</text>
+            <path class="w p" d="M200,160 L398,160"/><text class="wl" x="214" y="152">VBAT 3.0–4.2 V → BAT pads</text>
+            <path class="w p" d="M105,192 L105,230"/>
+            <rect class="flag" x="120" y="202" width="52" height="18" rx="3"/><text class="flagt" x="128" y="215">VBAT</text>
+            <rect class="b pw" x="10" y="230" width="190" height="74" rx="6"/><text class="t" x="22" y="252">5 V step-up</text><text class="s" x="22" y="272">Pololu U3V40F5 class</text><text class="s" x="22" y="290">≥ 1.5 A · EN pin</text>
+            <path class="w p" d="M105,304 L105,330"/>
+            <rect class="flag" x="80" y="330" width="50" height="18" rx="3"/><text class="flagt" x="92" y="343">+5V</text>
+            <text class="s" x="140" y="343">1000 µF at the pixels</text>
+            <rect class="b" x="220" y="200" width="120" height="44" rx="6"/><text class="t" x="232" y="219">Divider</text><text class="s" x="232" y="236">100 k / 100 k</text>
+            <rect class="flag" x="248" y="176" width="52" height="18" rx="3"/><text class="flagt" x="256" y="189">VBAT</text>
+            <path class="w" d="M340,222 L398,222" marker-end="url(#m2)"/>
+            <path class="w" d="M398,290 L204,290" marker-end="url(#m2)"/><text class="wl" x="214" y="282">EN · 100 kΩ pull-down</text>
+            <!-- MCU -->
+            <rect class="b mcu" x="400" y="28" width="210" height="370" rx="6"/>
+            <text class="t" x="414" y="52">XIAO ESP32S3 Sense</text>
+            <text class="s" x="414" y="72">microSD on GPIO7–9, 21</text>
+            <text class="s" x="414" y="90">U.FL antenna along top wall</text>
+            <text class="pl" x="410" y="164">BAT±</text>
+            <text class="pl" x="410" y="226">GPIO1 · A0</text>
+            <text class="pl" x="410" y="294">GPIO44</text>
+            <text class="pl" x="536" y="124">GPIO43</text>
+            <text class="pl" x="548" y="194">GPIO2</text>
+            <text class="pl" x="548" y="264">GPIO3</text>
+            <text class="pl" x="510" y="334">GPIO5/6 I²C</text>
+            <text class="pl" x="548" y="374">GPIO4</text>
+            <!-- drivers -->
+            <path class="w" d="M610,120 L678,120" marker-end="url(#m2)"/>
+            <rect class="b" x="680" y="92" width="160" height="56" rx="6"/><text class="t" x="692" y="114">74AHCT1G125</text><text class="s" x="692" y="134">3.3 → 5 V data · +5V</text>
+            <path class="w" d="M610,190 L678,190" marker-end="url(#m2)"/><text class="wl" x="616" y="182">PWM → VDD</text>
+            <rect class="b" x="680" y="166" width="160" height="50" rx="6"/><text class="t" x="692" y="188">AMC7135 · left</text><text class="s" x="692" y="206">350 mA sink</text>
+            <path class="w" d="M610,260 L678,260" marker-end="url(#m2)"/><text class="wl" x="616" y="252">PWM → VDD</text>
+            <rect class="b" x="680" y="236" width="160" height="50" rx="6"/><text class="t" x="692" y="258">AMC7135 · right</text><text class="s" x="692" y="276">350 mA sink</text>
+            <path class="w" d="M610,330 L678,330"/><text class="wl" x="616" y="322">SDA SCL</text>
+            <path class="w" d="M678,370 L614,370" marker-end="url(#m2)"/><text class="wl" x="622" y="362">INT1 wake</text>
+            <rect class="b" x="680" y="310" width="160" height="76" rx="6"/><text class="t" x="692" y="332">LSM6DSOX</text><text class="s" x="692" y="352">on the back plate</text><text class="s" x="692" y="370">104 Hz, ±4 g, ±500 dps</text>
+            <!-- loads -->
+            <path class="w" d="M840,120 L878,120" marker-end="url(#m2)"/><text class="wl" x="842" y="112">330 Ω</text>
+            <rect class="b out" x="880" y="40" width="150" height="112" rx="6"/><text class="t" x="892" y="62">62 pixels</text><text class="s" x="892" y="82">WS2812B-2020 · +5V</text><text class="s" x="892" y="100">L chevrons 21</text><text class="s" x="892" y="116">→ brake 8</text><text class="s" x="892" y="132">→ R chevrons 21 → tail 12</text>
+            <path class="w" d="M878,190 L842,190" marker-end="url(#m2)"/><text class="wl" x="846" y="182">LED −</text>
+            <rect class="b out" x="880" y="166" width="150" height="50" rx="6"/><text class="t" x="892" y="188">Projector L</text><text class="s" x="892" y="206">amber 1 W · + to VBAT</text>
+            <path class="w" d="M878,260 L842,260" marker-end="url(#m2)"/><text class="wl" x="846" y="252">LED −</text>
+            <rect class="b out" x="880" y="236" width="150" height="50" rx="6"/><text class="t" x="892" y="258">Projector R</text><text class="s" x="892" y="276">amber 1 W · + to VBAT</text>
+          </svg>
+        </div>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>XIAO pin</th><th>GPIO</th><th>Connects to</th><th>Why this pin</th></tr></thead>
+            <tbody>
+              <tr><td class="pin">D0</td><td class="pin">GPIO1</td><td>Battery divider midpoint (VBAT ÷ 2)</td><td>ADC1 channel, readable while BLE runs</td></tr>
+              <tr><td class="pin">D1</td><td class="pin">GPIO2</td><td>AMC7135 left, VDD pin (PWM)</td><td>LEDC PWM; the regulator draws under 1 mA from the pin</td></tr>
+              <tr><td class="pin">D2</td><td class="pin">GPIO3</td><td>AMC7135 right, VDD pin (PWM)</td><td>Same</td></tr>
+              <tr><td class="pin">D3</td><td class="pin">GPIO4</td><td>LSM6DSOX INT1</td><td>RTC GPIO, so motion can wake the unit from deep sleep</td></tr>
+              <tr><td class="pin">D4 / D5</td><td class="pin">GPIO5 / 6</td><td>I²C SDA / SCL to LSM6DSOX (STEMMA QT)</td><td>Default Wire pins</td></tr>
+              <tr><td class="pin">D6</td><td class="pin">GPIO43</td><td>74AHCT1G125 → 330 Ω → pixel DIN</td><td>RMT works on any pin; boot-log chatter is harmless because the 5 V rail is still off</td></tr>
+              <tr><td class="pin">D7</td><td class="pin">GPIO44</td><td>5 V step-up EN, 100 kΩ to GND</td><td>Pull-down keeps the pixel rail off during boot and sleep</td></tr>
+              <tr><td class="pin">D8–D10</td><td class="pin">GPIO7–9</td><td>microSD (on the Sense board)</td><td>Fixed by the Sense expansion board</td></tr>
+              <tr><td class="pin">BAT pads</td><td class="pin">—</td><td>VBAT from the protection board</td><td>Onboard regulator makes 3.3 V. Its 100 mA charger only works with the internal USB-C during development</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><h2>Fit inside the housing</h2><p>OpenSCAD fit check against the approved housing, using conservative part outlines.</p></div>
+      <div class="sec-b">
+        <div class="figs">
+          <figure><img src="img/fit_top.png" alt="Top view into the housing with the top wall removed: chevron LED boards behind the front wall, two projector tubes in the lower corners, cell, charger, controller and IMU behind" width="1400" height="820"><figcaption>Looking down into the shell, lit face at the top of the picture.</figcaption></figure>
+          <figure><img src="img/fit_angle.png" alt="Angled view of the same layout showing the projector tube aimed down and out through its bore" width="1400" height="820"><figcaption>Angled view: projector tubes follow the 25° out, 35° down bores.</figcaption></figure>
+        </div>
+        <div class="legend">
+          <span><i style="background:#ffb020"></i>LED carrier boards</span><span><i style="background:#e0e0e0"></i>projectors</span><span><i style="background:#3d7be0"></i>18650 cell</span><span><i style="background:#2f9e5a"></i>charger</span><span><i style="background:#8a4fd1"></i>5 V step-up</span><span><i style="background:#202020;outline:1px solid #555"></i>XIAO ESP32S3 Sense</span><span><i style="background:#d0402c"></i>IMU</span><span><i style="background:#c8a46a"></i>level shifter + divider board</span>
+        </div>
+        <div class="checks">
+          <span><b>9 / 9</b> parts sit fully inside the cavity</span>
+          <span><b>45 / 45</b> part pairs, including the housing walls and bosses, do not intersect</span>
+          <span><b>7 / 7</b> lenses and parts stay out of the light path behind the windows</span>
+        </div>
+        <p class="callout">One change came out of the check. A full round projector tube would cross the light path under the outer chevrons. The fix is in the projector holder, not the housing: its top edge is flattened for its first few millimetres. The 10 mm lens itself stays whole. Run <code>bash hardware/check_fit.sh</code> to repeat all 61 checks after any change.</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><h2>Power budget</h2><p>Estimates from datasheet-typical currents. Measuring them is test 1 below.</p></div>
+      <div class="sec-b">
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Load</th><th>Assumption</th><th class="num">Average at the cell</th></tr></thead>
+            <tbody>
+              <tr><td>ESP32-S3</td><td>BLE central to 4 nodes, model every 100 ms</td><td class="num">70 mA</td></tr>
+              <tr><td>Pixel idle current</td><td>62 × 0.8 mA at 5 V</td><td class="num">75 mA</td></tr>
+              <tr><td>Tail strip</td><td>12 pixels at 25 % red, always on</td><td class="num">90 mA</td></tr>
+              <tr><td>Turn chevrons</td><td>525 mA at 5 V while lit, lit 56 % of each blink, signalling 10 % of the ride</td><td class="num">44 mA</td></tr>
+              <tr><td>Brake bar</td><td>144 mA at 5 V, braking 5 % of the ride</td><td class="num">11 mA</td></tr>
+              <tr><td>Road projectors</td><td>350 mA, lit 56 % of each blink, signalling 10 % of the ride</td><td class="num">20 mA</td></tr>
+              <tr><td>IMU, divider, level shifter</td><td></td><td class="num">2 mA</td></tr>
+              <tr class="total"><td>Total</td><td>3500 mAh × 90 % usable ÷ 312 mA</td><td class="num">312 mA ≈ 10 h</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>5 V loads are converted at 90 % step-up efficiency from a 3.7 V cell. Peak draw is about 1.6 A: one full side of chevrons, the brake bar, a projector and the radio together. That is well inside the 35E cell's rating. Asleep, the step-up is off and the ESP32 waits for the IMU's motion interrupt, drawing well under 1 mA. The biggest saving available is the pixels' idle current: a production board with dedicated amber LEDs on switched drivers would add roughly 50 % more ride time.</p>
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Sensor node</th><th>Average draw</th><th class="num">Battery</th><th class="num">Ride time</th></tr></thead>
+            <tbody>
+              <tr><td>Handlebar node</td><td>≈ 2 mA: BLE at 15 ms interval, MPR121, haptic ticks while signalling</td><td class="num">300 mAh</td><td class="num">≈ 150 h</td></tr>
+              <tr><td>Wrist band, each</td><td>≈ 2.5 mA: IMU at 52 Hz, 10 notifications per second</td><td class="num">150 mAh</td><td class="num">≈ 60 h</td></tr>
+              <tr><td>Helmet clip</td><td>≈ 2.5 mA: same hardware as a wrist band</td><td class="num">150 mAh</td><td class="num">≈ 60 h</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><h2>Sensor nodes</h2><p>Small off-the-shelf boards, no custom PCB needed for the prototype.</p></div>
+      <div class="sec-b">
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Node</th><th>Connections</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr class="group"><td colspan="3">Handlebar node · XIAO nRF52840</td></tr>
+              <tr><td>Grip pads</td><td><span class="pin">MPR121 E0 / E1</span> via thin shielded cable, shield to GND; <span class="pin">IRQ → D3</span></td><td>Copper foil 30 × 80 mm under each grip, insulated from metal bars with Kapton. MPR121 address 0x5B (ADDR to 3V3)</td></tr>
+              <tr><td>Thumb buttons</td><td><span class="pin">D1</span> left, <span class="pin">D2</span> right, internal pull-ups</td><td>Press a side to signal, press it again to cancel, hold both 3 s to pair. Both pins can wake the node</td></tr>
+              <tr><td>Haptic</td><td><span class="pin">DRV2605L</span> at 0x5A on <span class="pin">D4 / D5</span> I²C, 10 mm ERM motor</td><td>Short tick on every blink so the rider feels the signal is on</td></tr>
+              <tr class="group"><td colspan="3">Wrist bands and helmet clip · XIAO nRF52840 Sense</td></tr>
+              <tr><td>IMU</td><td>Onboard LSM6DS3TR-C, no wiring</td><td>52 Hz, ±4 g, ±500 dps. Five samples per BLE notification</td></tr>
+              <tr><td>Battery</td><td>150 mAh LiPo on the BAT pads</td><td>Onboard charger through the XIAO's USB-C</td></tr>
+              <tr><td>Mount</td><td>Printed pod on a 20 mm strap; clip on the helmet strap</td><td>Helmet firmware sends gyro yaw rate. The rear unit integrates it into head yaw</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><h2>Radio link</h2><p>BLE with the rear unit as central. One custom service on every node.</p></div>
+      <div class="sec-b">
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Characteristic</th><th>Direction</th><th>Packet</th><th class="num">Rate</th></tr></thead>
+            <tbody>
+              <tr><td>role</td><td>read</td><td><span class="pin">u8</span> left wrist, right wrist, helmet, handlebar</td><td class="num">once</td></tr>
+              <tr><td>imu_batch</td><td>node → rear</td><td><span class="pin">seq u16 · t_ms u32 · 5 × (ax ay az gx gy gz) i16</span> = 66 B</td><td class="num">10 Hz</td></tr>
+              <tr><td>bar_state</td><td>handlebar → rear</td><td><span class="pin">seq u16 · t_ms u32 · gripL u16 · gripR u16 · buttons u8 · battery u8</span> = 14 B</td><td class="num">on change + 20 Hz</td></tr>
+              <tr><td>haptic</td><td>rear → handlebar</td><td><span class="pin">pattern u8</span> (blink tick, confirm, sensor lost)</td><td class="num">per blink</td></tr>
+              <tr><td>config</td><td>rear → node</td><td>sample rate, ranges, calibration offsets</td><td class="num">at connect</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="rules">
+          <li><b>Connection settings:</b> 2M PHY, MTU 185, 15 ms interval for the handlebar node and 30 ms for the IMU nodes.</li>
+          <li><b>Pairing:</b> holding both thumb buttons for 3 s puts the rear unit in pairing mode. Bonds are stored in flash and roles come from the role characteristic.</li>
+          <li><b>Time alignment:</b> each node timestamps samples with its own clock. The rear unit maps them into a shared 50 Hz window using sequence numbers and arrival times. A 20 ms skew is fine for a 2 s window.</li>
+          <li><b>Latency target:</b> under 60 ms from thumb button to light. A gesture adds the model's 250 ms hold by design.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><h2>Rear-unit firmware</h2><p>ESP-IDF 5, NimBLE, TensorFlow Lite Micro with ESP-NN.</p></div>
+      <div class="sec-b">
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Task</th><th class="num">Rate</th><th>Core</th><th>Job</th></tr></thead>
+            <tbody>
+              <tr><td>ble_ingest</td><td class="num">event</td><td>0</td><td>Keep four links, unpack packets, fill per-channel 50 Hz ring buffers</td></tr>
+              <tr><td>imu</td><td class="num">104 Hz</td><td>1</td><td>Read the LSM6DSOX FIFO; complementary filter for lean; yaw rate; longitudinal accel; heading integral</td></tr>
+              <tr><td>intent</td><td class="num">10 Hz</td><td>1</td><td>2 s × 19-channel window → int8 model → 4 class probabilities, target under 10 ms</td></tr>
+              <tr><td>safety</td><td class="num">50 Hz</td><td>1</td><td>Threshold with 250 ms hold, latch, auto-cancel on 60° heading change, 20 s timeout, thumb override, brake, sensor-loss fallback</td></tr>
+              <tr><td>lights</td><td class="num">100 Hz</td><td>1</td><td>RMT pixel frames, projector PWM, 90/min blink phase, haptic tick to the handlebar</td></tr>
+              <tr><td>logger</td><td class="num">50 Hz</td><td>0</td><td>Data-ride mode only: every channel plus button labels to microSD</td></tr>
+              <tr><td>power</td><td class="num">1 Hz</td><td>0</td><td>Battery level, low-battery pattern, sleep after 5 min without motion, wake on IMU interrupt</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Sensor nodes run Arduino on the Seeed nRF52 core with the Bluefruit BLE library. Each one is a few hundred lines: read the IMU or the grip sensor, batch, notify, and sleep when the rear unit goes away.</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><h2>Bill of materials</h2><p>Prototype quantities. The same list is in <code>hardware/bom.csv</code>.</p></div>
+      <div class="sec-b">
+        <div class="scroll">
+          <table>
+            <thead><tr><th class="num">Qty</th><th>Part</th><th>Example / spec</th></tr></thead>
+            <tbody>
+              <tr class="group"><td colspan="3">Rear unit</td></tr>
+              <tr><td class="num">1</td><td>Microcontroller</td><td>Seeed XIAO ESP32S3 Sense, with microSD board and U.FL antenna</td></tr>
+              <tr><td class="num">1</td><td>6-axis IMU</td><td>ST LSM6DSOX breakout, STEMMA QT</td></tr>
+              <tr><td class="num">1</td><td>Li-ion cell</td><td>18650 3500 mAh (Samsung INR18650-35E), nickel tabs, 3 A fuse</td></tr>
+              <tr><td class="num">1</td><td>Charger + protection</td><td>TP4056 USB-C module with DW01A, 1 A</td></tr>
+              <tr><td class="num">1</td><td>5 V step-up</td><td>Pololu U3V40F5 class, EN pin, ≥ 1.5 A</td></tr>
+              <tr><td class="num">62</td><td>Addressable LEDs</td><td>WS2812B-2020 or SK6812-2020</td></tr>
+              <tr><td class="num">8</td><td>LED carrier PCBs</td><td>1.0 mm FR4: 6 chevron-shaped, brake bar, tail strip</td></tr>
+              <tr><td class="num">1</td><td>Level shifter</td><td>74AHCT1G125, 1000 µF bulk cap, 330 Ω data resistor</td></tr>
+              <tr><td class="num">2</td><td>Amber power LED</td><td>590 nm 3535 on 10 mm MCPCB (Cree XP-E2 amber)</td></tr>
+              <tr><td class="num">2</td><td>LED regulator</td><td>AMC7135, 350 mA</td></tr>
+              <tr><td class="num">2</td><td>Lens + gobo</td><td>10 mm aspheric lens, f 10–12 mm; 0.1 mm etched stainless double-chevron gobo</td></tr>
+              <tr><td class="num">2</td><td>Heat spreader</td><td>Aluminium bracket 15 × 10 × 1.5 mm, thermal adhesive</td></tr>
+              <tr><td class="num">1</td><td>Window diffuser</td><td>1 mm opal acrylic or clear PETG inserts</td></tr>
+              <tr class="group"><td colspan="3">Handlebar node</td></tr>
+              <tr><td class="num">1</td><td>Microcontroller</td><td>Seeed XIAO nRF52840</td></tr>
+              <tr><td class="num">1</td><td>Capacitive sensor</td><td>MPR121 breakout at 0x5B</td></tr>
+              <tr><td class="num">1</td><td>Haptic</td><td>DRV2605L breakout + 10 mm ERM coin motor</td></tr>
+              <tr><td class="num">2</td><td>Thumb buttons</td><td>6 mm IP67 tactile switches</td></tr>
+              <tr><td class="num">1</td><td>Battery</td><td>300 mAh LiPo</td></tr>
+              <tr class="group"><td colspan="3">Wrist bands × 2 and helmet clip</td></tr>
+              <tr><td class="num">3</td><td>Microcontroller with IMU</td><td>Seeed XIAO nRF52840 Sense</td></tr>
+              <tr><td class="num">3</td><td>Battery</td><td>150 mAh LiPo</td></tr>
+              <tr><td class="num">3</td><td>Printed cases</td><td>2 wrist pods for 20 mm straps, 1 helmet strap clip</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><h2>Bring-up tests</h2><p>Each test has a pass mark, so the bench work ends in a yes or no.</p></div>
+      <div class="sec-b">
+        <div class="scroll">
+          <table>
+            <thead><tr><th>Test</th><th>How</th><th>Pass when</th></tr></thead>
+            <tbody>
+              <tr><td>1 · Current draw</td><td>USB power meter on the cell lead, scripted light patterns</td><td>Within 20 % of the power budget in every mode; sleep under 1 mA</td></tr>
+              <tr><td>2 · Charging</td><td>Empty to full through the housing port</td><td>Under 4.5 h; cell under 45 °C</td></tr>
+              <tr><td>3 · Pixels</td><td>Sweep all 62 in chain order</td><td>No dead or mis-ordered pixel; sequential sweep at 90 per minute</td></tr>
+              <tr><td>4 · Projector heat</td><td>Projector on continuously for 10 min, thermocouple on the bracket</td><td>Bracket under 70 °C in a closed housing</td></tr>
+              <tr><td>5 · Projected arrow</td><td>Unit on the bike, measure the arrow at night</td><td>Sharp edges, about 0.8 m long, 1–1.5 m behind the rear wheel</td></tr>
+              <tr><td>6 · Lean and braking</td><td>Tilt jig with inclinometer; push-and-brake runs</td><td>Lean within 2°; brake light within 100 ms of 2 m/s² deceleration</td></tr>
+              <tr><td>7 · Radio</td><td>All four nodes connected for 1 h; high-speed video of button to light</td><td>Packet loss under 1 %; button to light under 60 ms</td></tr>
+              <tr><td>8 · Grip pads</td><td>10 min ride over rough road, with and without gloves, wet</td><td>No false on/off; hand-off detected within 50 ms</td></tr>
+              <tr><td>9 · Splash</td><td>10 min shower test, unit powered</td><td>No water inside, all functions still work</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><h2>Risks to retire early</h2><p>The things most likely to force a redesign.</p></div>
+      <div class="sec-b">
+        <ul class="rules">
+          <li><b>Pixel amber is not signal amber.</b> WS2812 amber mixes red and green dies. It may not meet the chromaticity that road rules require for indicators. Fine for the prototype; a road-legal version uses true 590 nm LEDs on constant-current drivers.</li>
+          <li><b>Capacitive pads on metal bars.</b> An aluminium bar couples strongly to the foil. Insulation, shielding and MPR121 tuning need testing on the real bike first.</li>
+          <li><b>Heat in a sealed shell.</b> Two 1 W LEDs in plastic need the aluminium spreaders. Test 4 decides whether the projectors need a duty-cycle limit.</li>
+          <li><b>Radio inside the shell.</b> The XIAO sits next to the cell. Route the U.FL antenna along the top wall, away from the battery, and check range to the wrist nodes during test 7.</li>
+          <li><b>Opening the shell to flash firmware.</b> The internal USB-C isn't reachable once the shell is closed. Plan on over-the-air updates over Wi-Fi from the first firmware build.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+  <footer>Wingman is a working name. Fit check: hardware/wingman_internals.scad and hardware/check_fit.sh. Currents and ride times are estimates until test 1.</footer>
+</div>
