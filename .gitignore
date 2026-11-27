@@ -11,3 +11,13 @@ desktop.ini
 *.bak
 *.tmp
 hardware/out/*.csg
+
+# KiCad temporary and generated files
+*-backups/
+*.kicad_prl
+fp-info-cache
+*.lck
+~*.lck
+hardware/pcb/*/*.net
+hardware/pcb/*/*.rpt
+__pycache__/

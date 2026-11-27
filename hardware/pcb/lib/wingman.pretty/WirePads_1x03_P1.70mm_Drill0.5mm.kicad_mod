@@ -1,0 +1,13 @@
+(footprint "WirePads_1x03_P1.70mm_Drill0.5mm"
+	(version 20241229)
+	(generator "wingman_gen")
+	(layer "F.Cu")
+	(descr "3 plated holes for 30 AWG wire, 1.70 mm pitch")
+	(attr through_hole)
+	(property "Reference" "REF**" (at 0 -1.5 0) (layer "F.SilkS") (hide yes) (uuid "0b849362-22eb-55a7-baf8-28db0d455156") (effects (font (size 0.6 0.6) (thickness 0.1))))
+	(property "Value" "WirePads_1x03_P1.70mm_Drill0.5mm" (at 0 1.5 0) (layer "F.Fab") (hide yes) (uuid "7394f91b-a13f-5c0b-946b-636e3f90f599") (effects (font (size 0.6 0.6) (thickness 0.1))))
+	(pad "1" thru_hole rect (at -1.7 0) (size 1 1) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "eb8c1d1a-f497-5a5b-afe8-a38f79051122"))
+	(pad "2" thru_hole circle (at 0 0) (size 1 1) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "9b802306-5051-514d-8634-7036a743bb51"))
+	(pad "3" thru_hole circle (at 1.7 0) (size 1 1) (drill 0.5) (layers "*.Cu" "*.Mask") (uuid "55617c81-30d5-56f7-81c7-4a57079d4724"))
+	(fp_rect (start -2.35 -0.65) (end 2.35 0.65) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd") (uuid "c04d2f49-50ad-56bd-a8a2-dcdb66a46940"))
+)

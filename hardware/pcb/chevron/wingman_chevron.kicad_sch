@@ -1,0 +1,1058 @@
+(kicad_sch
+	(version 20250610)
+	(generator "wingman_gen")
+	(generator_version "10.0")
+	(uuid "ccd68429-6ede-549c-bc65-47e559e773f1")
+	(paper "A4")
+	(title_block (title "Wingman chevron LED board") (rev "0.1") (company "Wingman open hardware") (comment 1 "5 x WS2812B-2020 in a chevron, wire pads at both arm ends"))
+	(lib_symbols
+		(symbol "Connector_Generic:Conn_01x03"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x03"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_01x03_1_1"
+				(rectangle
+					(start -1.27 3.81)
+					(end 1.27 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "LED:WS2812B-2020"
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at 5.08 5.715 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify right bottom)
+				)
+			)
+			(property "Value" "WS2812B-2020"
+				(at 1.27 -5.715 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Footprint" "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm"
+				(at 1.27 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Datasheet" "https://cdn-shop.adafruit.com/product-files/4684/4684_WS2812B-2020_V1.3_EN.pdf"
+				(at 2.54 -9.525 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left top)
+				)
+			)
+			(property "Description" "RGB LED with integrated controller, 2.0 x 2.0 mm, 12 mA"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "RGB LED NeoPixel Nano addressable"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "LED*WS2812*-2020_PLCC4*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "WS2812B-2020_0_0"
+				(text "RGB"
+					(at 2.286 -4.191 0)
+					(effects
+						(font
+							(size 0.762 0.762)
+						)
+					)
+				)
+			)
+			(symbol "WS2812B-2020_0_1"
+				(polyline
+					(pts
+						(xy 1.27 -2.54) (xy 1.778 -2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -3.556) (xy 1.778 -3.556)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.286 -1.524) (xy 1.27 -2.54) (xy 1.27 -2.032)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.286 -2.54) (xy 1.27 -3.556) (xy 1.27 -3.048)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.683 -1.016) (xy 3.683 -3.556) (xy 3.683 -4.064)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 4.699 -1.524) (xy 2.667 -1.524) (xy 3.683 -3.556) (xy 4.699 -1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 4.699 -3.556) (xy 2.667 -3.556)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start 5.08 5.08)
+					(end -5.08 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "WS2812B-2020_1_1"
+				(pin output line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name "DOUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -7.62 90)
+					(length 2.54)
+					(name "VSS"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 0 0)
+					(length 2.54)
+					(name "DIN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 7.62 270)
+					(length 2.54)
+					(name "VDD"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "power:+5V"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "+5V"
+				(at 0 3.556 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"+5V\""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "+5V_0_1"
+				(polyline
+					(pts
+						(xy -0.762 1.27) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 2.54) (xy 0.762 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 2.54)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "+5V_1_1"
+				(pin power_in line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "power:GND"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#PWR"
+				(at 0 -6.35 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "GND"
+				(at 0 -3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "global power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "GND_0_1"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "GND_1_1"
+				(pin power_in line
+					(at 0 0 270)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "power:PWR_FLAG"
+			(power global)
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "#FLG"
+				(at 0 1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "PWR_FLAG"
+				(at 0 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Special symbol for telling ERC where power comes from"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "flag power"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_0"
+				(pin power_out line
+					(at 0 0 90)
+					(length 0)
+					(name ""
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "PWR_FLAG_0_1"
+				(polyline
+					(pts
+						(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+	)
+	(symbol (lib_id "LED:WS2812B-2020") (at 63.5 76.2 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "95c68440-299b-5350-8994-719b6a83dabd")
+		(property "Reference" "D1" (at 66.04 71.12 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "WS2812B-2020" (at 66.04 81.28 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm" (at 63.5 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 63.5 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "786bef12-219c-554f-a86d-d848e089b089"))
+		(pin "2" (uuid "e97a95ad-df3b-5574-977d-8d3f1b303859"))
+		(pin "3" (uuid "92739f9d-258e-55d4-956e-ac2e9a4abd50"))
+		(pin "4" (uuid "1882370e-cba5-5d62-9515-fa7b4e1408e9"))
+		(instances (project "wingman_chevron" (path "/ccd68429-6ede-549c-bc65-47e559e773f1" (reference "D1") (unit 1))))
+	)
+	(symbol (lib_id "power:+5V") (at 63.5 68.58 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "c0dd4561-f015-5998-a889-03c563070248")
+		(property "Reference" "#PWR01" (at 66.04 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "+5V" (at 66.04 64.77 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 63.5 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 63.5 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "46251d4a-d305-522a-9277-bf984668b879"))
+		(instances (project "wingman_chevron" (path "/ccd68429-6ede-549c-bc65-47e559e773f1" (reference "#PWR01") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 63.5 83.82 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "2728ed49-a067-5d17-a3f2-f5b7770cc89e")
+		(property "Reference" "#PWR02" (at 66.04 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 66.04 80.01 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 63.5 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 63.5 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "f2d8d006-0fa1-5652-b8d2-d3edcddc7940"))
+		(instances (project "wingman_chevron" (path "/ccd68429-6ede-549c-bc65-47e559e773f1" (reference "#PWR02") (unit 1))))
+	)
+	(symbol (lib_id "LED:WS2812B-2020") (at 88.9 76.2 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ee399172-8338-5cf6-94f7-fc0e9891317f")
+		(property "Reference" "D2" (at 91.44 71.12 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "WS2812B-2020" (at 91.44 81.28 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm" (at 88.9 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 88.9 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "b4d2a83a-d9cf-5e41-af93-81fd0777e6bb"))
+		(pin "2" (uuid "78fa609e-9fd8-51cc-98c5-ef30c86c4e21"))
+		(pin "3" (uuid "cb2438b3-0ac9-5971-8379-5faca00db1c6"))
+		(pin "4" (uuid "93ce8665-0d73-5eb9-ae5d-bd7cfd2bb0da"))
+		(instances (project "wingman_chevron" (path "/ccd68429-6ede-549c-bc65-47e559e773f1" (reference "D2") (unit 1))))
+	)
+	(symbol (lib_id "power:+5V") (at 88.9 68.58 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "c87f0618-7e4e-5f88-9111-21f730ac51dd")
+		(property "Reference" "#PWR03" (at 91.44 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "+5V" (at 91.44 64.77 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 88.9 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 88.9 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "1f24cae9-74ed-5a79-bd79-f817e11cc8a3"))
+		(instances (project "wingman_chevron" (path "/ccd68429-6ede-549c-bc65-47e559e773f1" (reference "#PWR03") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 88.9 83.82 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "a32d5c8b-5fdb-57ac-a635-668e00c2468a")
+		(property "Reference" "#PWR04" (at 91.44 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 91.44 80.01 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 88.9 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 88.9 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "5d116b13-f421-58b0-97f0-d1b6b6363912"))
+		(instances (project "wingman_chevron" (path "/ccd68429-6ede-549c-bc65-47e559e773f1" (reference "#PWR04") (unit 1))))
+	)
+	(symbol (lib_id "LED:WS2812B-2020") (at 114.3 76.2 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ab37c089-7dea-589b-8042-7fabef2d9b08")
+		(property "Reference" "D3" (at 116.84 71.12 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "WS2812B-2020" (at 116.84 81.28 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm" (at 114.3 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 114.3 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "c4efd9c7-f0b1-5127-8786-220587c47af3"))
+		(pin "2" (uuid "38953727-4faf-5923-8620-9b19bc55b2a7"))
+		(pin "3" (uuid "aa0a5559-a173-5c1a-bd61-1bc096fe0acd"))
+		(pin "4" (uuid "d2a63f34-f1a2-581b-89a7-68866c5f94ff"))
+		(instances (project "wingman_chevron" (path "/ccd68429-6ede-549c-bc65-47e559e773f1" (reference "D3") (unit 1))))
+	)
+	(symbol (lib_id "power:+5V") (at 114.3 68.58 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "d9e2eca2-caf6-5287-b3f7-d2f2326264b9")
+		(property "Reference" "#PWR05" (at 116.84 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "+5V" (at 116.84 64.77 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 114.3 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 114.3 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "7b9146e9-f551-52b1-88bb-d0b349c938b1"))
+		(instances (project "wingman_chevron" (path "/ccd68429-6ede-549c-bc65-47e559e773f1" (reference "#PWR05") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 114.3 83.82 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "a7f51370-bd80-53bb-b4ff-6c1800c063f3")
+		(property "Reference" "#PWR06" (at 116.84 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 116.84 80.01 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 114.3 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 114.3 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "182e7f25-7352-5704-a631-8d63d19e4b94"))
+		(instances (project "wingman_chevron" (path "/ccd68429-6ede-549c-bc65-47e559e773f1" (reference "#PWR06") (unit 1))))
+	)
+	(symbol (lib_id "LED:WS2812B-2020") (at 139.7 76.2 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "1158d863-93f1-5816-9104-e2363192da02")
+		(property "Reference" "D4" (at 142.24 71.12 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "WS2812B-2020" (at 142.24 81.28 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm" (at 139.7 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 139.7 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "edf0a0c3-6c72-508c-a398-80687a3e9fcc"))
+		(pin "2" (uuid "dac4ee77-62b9-587c-bf8c-f500bb907df8"))
+		(pin "3" (uuid "350e4497-fdba-5b8f-bc4a-60f6956eedd4"))
+		(pin "4" (uuid "ac23feda-9319-519d-b41a-b5f7324fbcc8"))
+		(instances (project "wingman_chevron" (path "/ccd68429-6ede-549c-bc65-47e559e773f1" (reference "D4") (unit 1))))
+	)
+	(symbol (lib_id "power:+5V") (at 139.7 68.58 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "8dc7cb2d-a976-5e4a-96d9-b3b935e81de8")
+		(property "Reference" "#PWR07" (at 142.24 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "+5V" (at 142.24 64.77 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 139.7 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 139.7 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "6264dc1d-1622-5897-9682-ce9aa8d368ea"))
+		(instances (project "wingman_chevron" (path "/ccd68429-6ede-549c-bc65-47e559e773f1" (reference "#PWR07") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 139.7 83.82 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "13822894-d49b-5273-bb5e-84d0993c7dad")
+		(property "Reference" "#PWR08" (at 142.24 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 142.24 80.01 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 139.7 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 139.7 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "ad7b2585-3959-5b76-8dd2-f2ee52300631"))
+		(instances (project "wingman_chevron" (path "/ccd68429-6ede-549c-bc65-47e559e773f1" (reference "#PWR08") (unit 1))))
+	)
+	(symbol (lib_id "LED:WS2812B-2020") (at 165.1 76.2 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ca8dafcb-74a0-537b-bcaa-306ff266543e")
+		(property "Reference" "D5" (at 167.64 71.12 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "WS2812B-2020" (at 167.64 81.28 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "LED_SMD:LED_WS2812B-2020_PLCC4_2.0x2.0mm" (at 165.1 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 165.1 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "5bb8063a-ef82-5ee1-8877-f3a1a5dac1f4"))
+		(pin "2" (uuid "902ea004-d1b3-59de-bc2d-863dfc675900"))
+		(pin "3" (uuid "76321ae1-c8c6-506b-a81b-92a27270bfc0"))
+		(pin "4" (uuid "fbeae5c9-0d66-5fc9-b939-da16ba4f5f40"))
+		(instances (project "wingman_chevron" (path "/ccd68429-6ede-549c-bc65-47e559e773f1" (reference "D5") (unit 1))))
+	)
+	(symbol (lib_id "power:+5V") (at 165.1 68.58 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "f57be398-1fe3-58e3-a11a-dcc4c87b2241")
+		(property "Reference" "#PWR09" (at 167.64 63.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "+5V" (at 167.64 64.77 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 165.1 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 165.1 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "3bcf1b72-97b1-586a-a956-6b78a9531ca5"))
+		(instances (project "wingman_chevron" (path "/ccd68429-6ede-549c-bc65-47e559e773f1" (reference "#PWR09") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 165.1 83.82 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "9ff262ad-0c86-5f07-acb4-48b81d93c02e")
+		(property "Reference" "#PWR10" (at 167.64 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 167.64 80.01 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 165.1 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 165.1 83.82 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "cd49572a-426b-5f7e-b58b-029c34f97c26"))
+		(instances (project "wingman_chevron" (path "/ccd68429-6ede-549c-bc65-47e559e773f1" (reference "#PWR10") (unit 1))))
+	)
+	(wire (pts (xy 71.12 76.2) (xy 81.28 76.2)) (stroke (width 0) (type default)) (uuid "a3b4f5bc-7542-5723-b5b0-b62aac75d194"))
+	(label "D1_D2" (at 71.12 76.2 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "7e54eace-07ea-5065-9b90-5e9ce596e9df"))
+	(wire (pts (xy 96.52 76.2) (xy 106.68 76.2)) (stroke (width 0) (type default)) (uuid "d53a29df-c553-5e76-ba19-8e3c21b14459"))
+	(label "D2_D3" (at 96.52 76.2 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "729b356a-ddf1-50b0-9ca4-f39fa53a7b69"))
+	(wire (pts (xy 121.92 76.2) (xy 132.08 76.2)) (stroke (width 0) (type default)) (uuid "5fb3c501-e16f-53b3-8509-615b2c38321b"))
+	(label "D3_D4" (at 121.92 76.2 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "36a55e73-ae73-5d2b-9536-b516bae9e143"))
+	(wire (pts (xy 147.32 76.2) (xy 157.48 76.2)) (stroke (width 0) (type default)) (uuid "9df14321-c827-5cfd-bf40-e02affdc4694"))
+	(label "D4_D5" (at 147.32 76.2 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "3e1ab83c-fd70-533c-84cc-94a8a927b6ee"))
+	(symbol (lib_id "Connector_Generic:Conn_01x03") (at 30.48 76.2 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "22f8a937-011b-52e9-8747-cafd62dad328")
+		(property "Reference" "J1" (at 33.02 71.12 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "WirePads 5V/D/GND" (at 33.02 81.28 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "wingman:WirePads_1x03_P1.70mm_Drill0.5mm" (at 30.48 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 30.48 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "2a7245d8-8617-5f03-85fc-9286d2634416"))
+		(pin "2" (uuid "5a3a266e-0b08-5e9b-bf5a-cb718761e668"))
+		(pin "3" (uuid "8442e607-c35f-5bac-9b20-5d74ee3dc329"))
+		(instances (project "wingman_chevron" (path "/ccd68429-6ede-549c-bc65-47e559e773f1" (reference "J1") (unit 1))))
+	)
+	(symbol (lib_id "power:+5V") (at 25.4 73.66 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "6f80bfa7-4d7f-5d9b-82c7-df872562b146")
+		(property "Reference" "#PWR11" (at 27.94 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "+5V" (at 27.94 69.85 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 25.4 73.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 25.4 73.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "82c89e5d-45b6-56fe-9c59-9e1f44f8a195"))
+		(instances (project "wingman_chevron" (path "/ccd68429-6ede-549c-bc65-47e559e773f1" (reference "#PWR11") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 25.4 78.74 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "f9275499-1fba-5566-bca1-f62c28191a2c")
+		(property "Reference" "#PWR12" (at 27.94 73.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 27.94 74.93 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 25.4 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 25.4 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "5051ccac-e032-5f7c-8d58-160034ad70b3"))
+		(instances (project "wingman_chevron" (path "/ccd68429-6ede-549c-bc65-47e559e773f1" (reference "#PWR12") (unit 1))))
+	)
+	(label "DATA_IN" (at 25.4 76.2 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b226fce5-3cad-5d76-8ea1-22c5d4441b69"))
+	(symbol (lib_id "Connector_Generic:Conn_01x03") (at 195.58 76.2 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ef565eec-ab29-5565-b633-f15d80c09f08")
+		(property "Reference" "J2" (at 198.12 71.12 0) (effects (font (size 1.27 1.27))))
+		(property "Value" "WirePads 5V/D/GND" (at 198.12 81.28 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "wingman:WirePads_1x03_P1.70mm_Drill0.5mm" (at 195.58 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 195.58 76.2 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "36c215f5-effb-5162-8c8a-d64fe88b82de"))
+		(pin "2" (uuid "f9f6e49c-3585-5dd3-a09f-81398483d249"))
+		(pin "3" (uuid "9f966144-6175-5b7f-9c2e-c4adcdd44949"))
+		(instances (project "wingman_chevron" (path "/ccd68429-6ede-549c-bc65-47e559e773f1" (reference "J2") (unit 1))))
+	)
+	(symbol (lib_id "power:+5V") (at 190.5 73.66 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "f20d31e0-edc0-5f92-af64-fbc5ae46f3ce")
+		(property "Reference" "#PWR13" (at 193.04 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "+5V" (at 193.04 69.85 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 190.5 73.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 190.5 73.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "bde6a5c4-cde3-556b-9232-1dae11e7fcc7"))
+		(instances (project "wingman_chevron" (path "/ccd68429-6ede-549c-bc65-47e559e773f1" (reference "#PWR13") (unit 1))))
+	)
+	(symbol (lib_id "power:GND") (at 190.5 78.74 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "427c6b1a-c5ca-5bc6-a3c1-7897c275a3ba")
+		(property "Reference" "#PWR14" (at 193.04 73.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "GND" (at 193.04 74.93 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 190.5 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 190.5 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "8078977c-16e0-555a-8e18-adb8ee3d0b3a"))
+		(instances (project "wingman_chevron" (path "/ccd68429-6ede-549c-bc65-47e559e773f1" (reference "#PWR14") (unit 1))))
+	)
+	(label "DATA_OUT" (at 190.5 76.2 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "3af47e34-1522-554c-83c8-5a228695ee84"))
+	(label "DATA_IN" (at 55.88 76.2 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "26cae0a1-36c0-5334-95f3-d0b1cbea94e0"))
+	(label "DATA_OUT" (at 172.72 76.2 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "9eaff094-cef2-5774-ab6c-fe457a6ccecc"))
+	(symbol (lib_id "power:PWR_FLAG") (at 25.4 73.66 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "e270fbd3-5437-569c-930a-a9dd80ed3459")
+		(property "Reference" "#FLG15" (at 27.94 68.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "PWR_FLAG" (at 27.94 69.85 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 25.4 73.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 25.4 73.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "4bbfb093-83e7-5c41-9549-68d7e1af585f"))
+		(instances (project "wingman_chevron" (path "/ccd68429-6ede-549c-bc65-47e559e773f1" (reference "#FLG15") (unit 1))))
+	)
+	(symbol (lib_id "power:PWR_FLAG") (at 25.4 78.74 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "ae5963dc-2f56-5e90-a034-8e62be2b7eea")
+		(property "Reference" "#FLG16" (at 27.94 73.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "PWR_FLAG" (at 27.94 74.93 0) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "" (at 25.4 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 25.4 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "ff228abb-9d89-52e0-b3ed-e4c15851ca66"))
+		(instances (project "wingman_chevron" (path "/ccd68429-6ede-549c-bc65-47e559e773f1" (reference "#FLG16") (unit 1))))
+	)
+	(text "Chain: J1 (upper arm end) -> D1..D5 (D3 at the tip) -> J2 (lower arm end)." (exclude_from_sim no) (at 25.4 127 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "3d8e1da7-7ca3-52d3-a590-1cd0ead41ca2"))
+	(text "Rotate the board 180 deg for right-hand chevrons. Bottom layer is a solid GND plane." (exclude_from_sim no) (at 25.4 132.08 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "1783efb2-557a-5d95-8a2c-5762d91ff259"))
+	(text "No per-pixel capacitors: the 4.8 mm arms have no room. Decoupling (10 uF + 100 nF) sits on the" (exclude_from_sim no) (at 25.4 137.16 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "eab0e81c-45dc-5b50-9fb6-ff9c13225417"))
+	(text "boards that feed each chain segment; the GND plane and 0.4-0.5 mm 5 V rail keep the loop short." (exclude_from_sim no) (at 25.4 142.24 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "47cf1ca8-a4a9-569e-89b5-0b2b72ed1583"))
+	(sheet_instances (path "/" (page "1")))
+	(embedded_fonts no)
+)

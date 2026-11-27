@@ -4,8 +4,8 @@ rear unit,1,6-axis IMU,"ST LSM6DSOX breakout, STEMMA QT (Adafruit 4438)","lean, 
 rear unit,1,Li-ion cell,"18650, 3500 mAh, e.g. Samsung INR18650-35E, nickel tabs","about 10 h of riding (see power budget)"
 rear unit,1,Charger + protection,"TP4056 USB-C module with DW01A/FS8205, 1 A",charges through the housing USB-C cut-out
 rear unit,1,5 V step-up,"Pololu U3V40F5 class, EN pin, >=1.5 A at 3.0 V in",LED pixel rail; switched off in sleep
-rear unit,62,Addressable LEDs,"WS2812B-2020 or SK6812-2020","6 chevrons x 7, brake bar 8, tail strip 12"
-rear unit,8,LED carrier PCBs,"1.0 mm FR4: 6 chevron-shaped, 1 brake bar, 1 tail strip",sit 0.15 mm behind the front wall
+rear unit,50,Addressable LEDs,WS2812B-2020,"6 chevrons x 5, brake bar 8, tail strip 12"
+rear unit,7,LED carrier PCBs,"2-layer 1.0 mm FR4: 6 chevron boards (hardware/pcb/chevron), 1 centre board for brake bar + tail strip",sit 0.15 mm behind the front wall
 rear unit,1,Level shifter,74AHCT1G125 (SOT-23-5) on 5 V,3.3 V data to 5 V pixels
 rear unit,1,Bulk capacitor,"1000 uF 6.3 V low-ESR, plus 330 ohm in series with pixel data",pixel rail stability
 rear unit,2,Amber power LED,"590 nm, 3535 package on 10 mm MCPCB (e.g. Cree XP-E2 amber)",road arrow projectors
